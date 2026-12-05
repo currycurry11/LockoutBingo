@@ -1,0 +1,2 @@
+"""Lockout Bingo Telegram bot."""
+

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>Lockout Bingo</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/team-colors.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar"><div><h1>Lockout Bingo</h1></div><button class="icon-button" id="refresh" aria-label="Refresh board">↻</button></header>
+      <section class="team-card"><div><span class="muted">YOUR TEAM</span><strong id="team-name">Loading…</strong></div><div class="score-block" id="score-block"><span class="muted">SCORE</span><strong id="score">—</strong></div></section>
+      <nav class="tabs" aria-label="Views"><button class="tab active" data-view="board">Board</button><button class="tab" data-view="progress">Progress</button></nav>
+      <section id="board-view" class="view"><div class="section-heading"><div><h2>Task board</h2><p>Tap a tile to see the challenge.</p></div><span class="status-dot"><i></i> Live</span></div><div class="board" id="board" aria-label="Bingo board"></div><div class="legend"><span><i class="legend-swatch completed"></i>Completed</span><span><i class="legend-swatch open"></i>Open</span><span><i class="legend-swatch reduced"></i>Reduced</span><span><i class="legend-swatch locked"></i>Locked</span></div></section>
+      <section id="progress-view" class="view hidden"><div class="section-heading"><div><h2>Your progress</h2><p>Keep the streak going.</p></div></div><div class="progress-card"><span class="muted">TASKS COMPLETED</span><strong id="completed-count">0 / 25</strong><div class="progress-track"><i id="progress-bar"></i></div></div><div class="lines-card"><span class="muted">BINGO LINES</span><strong id="bingo-lines">None yet</strong></div><div class="completed-list" id="completed-list"></div></section>
+    </main>
+    <dialog id="task-dialog"><button class="close-button" id="close-dialog" aria-label="Close">×</button><span class="task-number" id="dialog-number">TASK 01</span><h2 id="dialog-title">Task</h2><p id="dialog-instructions"></p><div class="task-status" id="dialog-status"></div><button class="primary-button hidden" id="confirm-button">Confirm completion</button></dialog><div class="toast" id="toast" role="status"></div>
+    <script src="/static/app.js"></script>
+    <script src="/static/team-colors.js"></script>
+  </body>
+</html>
