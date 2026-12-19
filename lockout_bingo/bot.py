@@ -135,7 +135,7 @@ class LockoutBingoBot:
                     [InlineKeyboardButton("⬅️ Back to board", callback_data="board")],
                 ])
                 await query.edit_message_text(
-                    self.renderer.task_text(task_number, team) + "\n\nConfirm only after the judge has verified the task.",
+                    self.renderer.task_text(task_number, team, judge=True) + "\n\nConfirm only after the judge has verified the task.",
                     parse_mode=ParseMode.HTML,
                     reply_markup=keyboard,
                 )

@@ -12,13 +12,49 @@
   <body>
     <main class="app-shell">
       <header class="topbar"><div><h1>Lockout Bingo</h1></div><button class="icon-button" id="refresh" aria-label="Refresh board">↻</button></header>
-      <section class="team-card"><div><span class="muted">YOUR TEAM</span><strong id="team-name">Loading…</strong></div><div class="score-block" id="score-block"><span class="muted">SCORE</span><strong id="score">—</strong></div></section>
-      <nav class="tabs" aria-label="Views"><button class="tab active" data-view="board">Board</button><button class="tab" data-view="progress">Progress</button></nav>
+      <section id="team-picker" class="team-picker hidden"><span class="muted">GET STARTED</span><h2>Choose your team</h2><p id="team-picker-message">Select your team to open the bingo board.</p><div class="team-picker-buttons"><button class="team-choice" data-team="Red">Red</button><button class="team-choice" data-team="Blue">Blue</button><button class="team-choice" data-team="Green">Green</button><button class="team-choice" data-team="Yellow">Yellow</button></div></section>
+      <section id="team-card" class="team-card"><div><span class="muted">YOUR TEAM</span><strong id="team-name">Loading…</strong></div><div class="score-block" id="score-block"><span class="muted">SCORE</span><strong id="score">—</strong></div></section>
+      <nav id="tabs" class="tabs" aria-label="Views"><button class="tab active" data-view="board">Board</button><button class="tab" data-view="progress">Progress</button></nav>
       <section id="board-view" class="view"><div class="section-heading"><div><h2>Task board</h2><p>Tap a tile to see the challenge.</p></div><span class="status-dot"><i></i> Live</span></div><div class="board" id="board" aria-label="Bingo board"></div><div class="legend"><span><i class="legend-swatch completed"></i>Completed</span><span><i class="legend-swatch open"></i>Open</span><span><i class="legend-swatch reduced"></i>Reduced</span><span><i class="legend-swatch locked"></i>Locked</span></div></section>
       <section id="progress-view" class="view hidden"><div class="section-heading"><div><h2>Your progress</h2><p>Keep the streak going.</p></div></div><div class="progress-card"><span class="muted">TASKS COMPLETED</span><strong id="completed-count">0 / 25</strong><div class="progress-track"><i id="progress-bar"></i></div></div><div class="lines-card"><span class="muted">BINGO LINES</span><strong id="bingo-lines">None yet</strong></div><div class="completed-list" id="completed-list"></div></section>
     </main>
-    <dialog id="task-dialog"><button class="close-button" id="close-dialog" aria-label="Close">×</button><span class="task-number" id="dialog-number">TASK 01</span><h2 id="dialog-title">Task</h2><p id="dialog-instructions"></p><div class="task-status" id="dialog-status"></div><button class="primary-button hidden" id="confirm-button">Confirm completion</button></dialog><div class="toast" id="toast" role="status"></div>
-    <script src="/static/app.js"></script>
+    <dialog id="task-dialog"><button class="close-button" id="close-dialog" aria-label="Close">×</button><span class="task-number" id="dialog-number">TASK 01</span><h2 id="dialog-title">Task</h2><div class="task-location" id="dialog-location"></div><p id="dialog-instructions"></p><div id="judge-panel" class="judge-panel hidden"><h3>Judge controls</h3><p id="dialog-judge-details"></p><div id="timer" class="timer hidden"><span id="timer-label" class="timer-label">Timer</span><strong id="timer-display">00:00</strong><div class="timer-actions"><button class="timer-button timer-toggle" id="timer-toggle">▶ Start</button><button class="timer-button timer-add hidden" id="timer-add">+10 sec</button><button class="timer-button timer-reset" id="timer-reset">↺ Reset</button></div></div></div><div class="task-status" id="dialog-status"></div><button class="primary-button hidden" id="confirm-button">Confirm completion</button></dialog><div class="toast" id="toast" role="status"></div>
+    <script src="/static/app.js?v=20261215-3"></script>
     <script src="/static/team-colors.js"></script>
+    <style>
+      .app-shell { width: 100%; max-width: 560px; }
+      .topbar, .team-card, .tabs, .section-heading, .board, .legend,
+      #progress-view, .progress-card, .lines-card, .completed-list { width: 100%; }
+      .team-card, .tabs, .board, .progress-card, .lines-card { box-sizing: border-box; }
+      .board { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .tile { min-width: 0; padding: 6px; }
+      .tile-number { font-size: 15px; }
+      .tile-name { font-size: 11px; line-height: 1.2; white-space: normal; overflow: visible; text-overflow: clip; text-align: center; overflow-wrap: anywhere; }
+      dialog { width: min(calc(100% - 16px), 760px); max-height: min(92vh, 860px); overflow-y: auto; }
+      dialog p { white-space: pre-wrap; }
+      .task-location { margin: 0 0 14px; color: var(--accent); font-size: 14px; font-weight: 700; }
+      dialog strong { color: var(--text); font-weight: 800; }
+      dialog a { color: #69A7FF; font-weight: 700; text-decoration: underline; }
+      .team-picker { width: 100%; margin-bottom: 18px; padding: 20px; border: 1px solid #2b3543; border-radius: 18px; background: linear-gradient(135deg,#202936,#171d26); }
+      .team-picker h2 { margin: 5px 0; }
+      .team-picker p { color: var(--muted); }
+      .team-picker-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+      .team-choice { padding: 14px; border: 1px solid #4a596b; border-radius: 11px; background: var(--panel-2); font-weight: 800; }
+      .team-choice:hover { background: #2d3a4b; }
+      @media (max-width: 380px) { .tile-name { display: block; font-size: 10px; } .tile { padding: 3px; } }
+      .timer { margin-top: 18px; padding: 16px; border: 1px solid #39485a; border-radius: 14px; background: #0f151d; }
+      .timer-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .timer strong { display: block; margin: 2px 0 14px; font-size: 36px; font-variant-numeric: tabular-nums; letter-spacing: .04em; color: var(--accent); }
+      .timer-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+      .timer-button { min-height: 42px; border: 1px solid #4a596b; border-radius: 10px; font-weight: 800; transition: filter .15s, transform .15s; }
+      .timer-button:hover { filter: brightness(1.15); }
+      .timer-button:active { transform: scale(.97); }
+      .timer-start { background: #237a52; }
+      .timer-toggle { background: #237a52; }
+      .timer-toggle.running { background: #8a641d; }
+      .timer-pause { background: #8a641d; }
+      .timer-reset { background: #354253; }
+      @media (max-width: 420px) { .timer-actions { grid-template-columns: 1fr; } }
+    </style>
   </body>
 </html>

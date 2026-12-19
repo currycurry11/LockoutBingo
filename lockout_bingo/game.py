@@ -10,9 +10,12 @@ from .config import (
     FIRST_PLACE_POINTS,
     GAME_ACTIVE,
     MAX_SCORING_PLACES,
+    POSE_PLACEMENT_POINTS,
+    POSE_TASK_NUMBER,
     SECOND_PLACE_POINTS,
     TEAM_NAMES,
     TASKS,
+    BOARD_LAYOUT,
 )
 from .models import Completion, GameState, Task, utc_now_iso
 from .repository import GameStateRepository
@@ -56,7 +59,7 @@ class BingoCalculator:
 class LockoutBingoService:
     def __init__(self, repository: GameStateRepository):
         self.repository = repository
-        self.tasks = {task.number: Task(task.number, task.name, task.instructions) for task in TASKS}
+        self.tasks = {task.number: Task(task.number, task.name, task.instructions, task.judge_details, task.timer_mode, task.timer_seconds, task.location, task.timer_increment) for task in TASKS}
         self.team_names = TEAM_NAMES
         self.bingo = BingoCalculator()
 
@@ -90,7 +93,7 @@ class LockoutBingoService:
 
         placements = self.task_placements(state, task_number)
         placement = len(placements) + 1
-        points = self._points_for_placement(placement)
+        points = self._points_for_placement(task_number, placement)
         completion = Completion(
             task_number=task_number,
             team_name=team_name,
@@ -105,7 +108,7 @@ class LockoutBingoService:
 
         new_lines: list[str] = []
         if points > 0:
-            all_lines = self.bingo.completed_lines(team.completed_tasks)
+            all_lines = self.bingo.completed_lines(self._board_positions(team.completed_tasks))
             for line in sorted(all_lines - set(team.bingo_lines_awarded)):
                 team.bingo_lines_awarded.append(line)
                 team.score += BINGO_BONUS_POINTS
@@ -130,7 +133,14 @@ class LockoutBingoService:
         return CompletionResult(True, message, placement, points, tuple(new_lines))
 
     @staticmethod
-    def _points_for_placement(placement: int) -> int:
+    def _board_positions(task_numbers: Iterable[int]) -> list[int]:
+        positions = {number: position for position, number in enumerate(sum(BOARD_LAYOUT, ()), start=1)}
+        return [positions[number] for number in task_numbers if number in positions]
+
+    @staticmethod
+    def _points_for_placement(task_number: int, placement: int) -> int:
+        if task_number == POSE_TASK_NUMBER:
+            return POSE_PLACEMENT_POINTS[placement - 1] if placement <= len(POSE_PLACEMENT_POINTS) else 0
         if placement == 1:
             return FIRST_PLACE_POINTS
         if placement == 2:

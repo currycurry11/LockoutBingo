@@ -16,6 +16,11 @@ class Task:
     number: int
     name: str
     instructions: str
+    judge_details: str = ""
+    timer_mode: str | None = None
+    timer_seconds: int | None = None
+    location: str = "xxx"
+    timer_increment: int | None = None
 
 
 @dataclass

@@ -1,0 +1,318 @@
+{
+  "version": 1,
+  "completions": {
+    "18": [
+      {
+        "task_number": 18,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-03T12:43:37.475848+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "20": [
+      {
+        "task_number": 20,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-03T12:43:55.959599+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "11": [
+      {
+        "task_number": 11,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-03T12:44:14.167673+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "19": [
+      {
+        "task_number": 19,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-03T12:53:41.858265+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "22": [
+      {
+        "task_number": 22,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-03T12:59:29.365853+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "16": [
+      {
+        "task_number": 16,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-03T12:59:43.216622+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "17": [
+      {
+        "task_number": 17,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-03T12:59:47.656344+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "14": [
+      {
+        "task_number": 14,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-05T03:26:53.333856+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "6": [
+      {
+        "task_number": 6,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-05T03:27:16.863332+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "1": [
+      {
+        "task_number": 1,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-05T03:27:18.263069+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "21": [
+      {
+        "task_number": 21,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-05T03:27:19.632175+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "2": [
+      {
+        "task_number": 2,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-05T03:34:00.118789+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ],
+    "3": [
+      {
+        "task_number": 3,
+        "team_name": "Red",
+        "submitted_by": 1321164486,
+        "submitted_at": "2026-12-05T03:34:03.851114+00:00",
+        "placement": 1,
+        "points_awarded": 100
+      }
+    ]
+  },
+  "teams": {
+    "Red": {
+      "name": "Red",
+      "score": 1500,
+      "completed_tasks": [
+        18,
+        20,
+        11,
+        19,
+        22,
+        16,
+        17,
+        14,
+        6,
+        1,
+        21,
+        2,
+        3
+      ],
+      "bingo_lines_awarded": [
+        "row-4",
+        "column-1"
+      ]
+    },
+    "Blue": {
+      "name": "Blue",
+      "score": 0,
+      "completed_tasks": [],
+      "bingo_lines_awarded": []
+    },
+    "Green": {
+      "name": "Green",
+      "score": 0,
+      "completed_tasks": [],
+      "bingo_lines_awarded": []
+    },
+    "Yellow": {
+      "name": "Yellow",
+      "score": 0,
+      "completed_tasks": [],
+      "bingo_lines_awarded": []
+    }
+  },
+  "registered_users": {
+    "1321164486": "Red",
+    "771540642": "Blue"
+  },
+  "events": [
+    {
+      "type": "task_completion",
+      "task_number": 18,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-03T12:43:37.475848+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 20,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-03T12:43:55.959599+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 11,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-03T12:44:14.167673+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 19,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-03T12:53:41.858265+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 22,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-03T12:59:29.365853+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 16,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-03T12:59:43.216622+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 17,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [
+        "row-4"
+      ],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-03T12:59:47.656344+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 14,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-05T03:26:53.333856+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 6,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-05T03:27:16.863332+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 1,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-05T03:27:18.263069+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 21,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [
+        "column-1"
+      ],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-05T03:27:19.632175+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 2,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-05T03:34:00.118789+00:00"
+    },
+    {
+      "type": "task_completion",
+      "task_number": 3,
+      "team_name": "Red",
+      "placement": 1,
+      "points_awarded": 100,
+      "bingo_lines_awarded": [],
+      "submitted_by": 1321164486,
+      "submitted_at": "2026-12-05T03:34:03.851114+00:00"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup
 
-from .config import BOARD_SIZE
+from .config import BOARD_LAYOUT, BOARD_SIZE
 from .game import LockoutBingoService
 from .models import GameState
 
@@ -20,11 +20,11 @@ class BoardRenderer:
         for row in range(BOARD_SIZE):
             cells = []
             for column in range(BOARD_SIZE):
-                number = row * BOARD_SIZE + column + 1
+                number = BOARD_LAYOUT[row][column]
                 placements = self.service.task_placements(state, number)
                 if number in completed:
                     symbol = "✅"
-                elif len(placements) >= 2:
+                elif number != 28 and len(placements) >= 2:
                     symbol = "🔒"
                 elif placements:
                     symbol = "🟨"
@@ -43,23 +43,25 @@ class BoardRenderer:
         for row in range(BOARD_SIZE):
             buttons = []
             for column in range(BOARD_SIZE):
-                number = row * BOARD_SIZE + column + 1
+                number = BOARD_LAYOUT[row][column]
                 buttons.append(InlineKeyboardButton(f"{number:02d}", callback_data=f"task:{number}"))
             rows.append(buttons)
         rows.append([InlineKeyboardButton("🔄 Refresh", callback_data="board")])
         rows.append([InlineKeyboardButton("📋 My progress", callback_data="progress")])
         return InlineKeyboardMarkup(rows)
 
-    def task_text(self, task_number: int, team_name: str | None = None) -> str:
+    def task_text(self, task_number: int, team_name: str | None = None, judge: bool = False) -> str:
         task = self.service.task(task_number)
         if task is None:
             return "That task does not exist."
         state = self.service.repository.load()
         placements = self.service.task_placements(state, task_number)
-        lines = [f"<b>Task {task.number}: {task.name}</b>", "", task.instructions, ""]
+        lines = [f"<b>Task {task.number}: {task.name}</b>", "", f"<b>Location:</b> {task.location}", "", task.instructions, ""]
+        if judge and task.judge_details:
+            lines.extend(["<b>Judge details</b>", task.judge_details, ""])
         if team_name and task_number in state.teams[team_name].completed_tasks:
             lines.append("✅ Your team has recorded this task.")
-        elif len(placements) >= 2:
+        elif task_number != 28 and len(placements) >= 2:
             lines.append("🔒 The scoring places for this task are filled.")
         elif placements:
             lines.append("🟨 First place is taken; reduced points may remain.")

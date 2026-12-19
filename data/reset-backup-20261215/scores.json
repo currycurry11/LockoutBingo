@@ -1,0 +1,41 @@
+{
+  "teams": {
+    "Red": {
+      "score": 1500,
+      "completed_tasks": [
+        1,
+        2,
+        3,
+        6,
+        11,
+        14,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "bingo_lines_awarded": [
+        "column-1",
+        "row-4"
+      ]
+    },
+    "Blue": {
+      "score": 0,
+      "completed_tasks": [],
+      "bingo_lines_awarded": []
+    },
+    "Green": {
+      "score": 0,
+      "completed_tasks": [],
+      "bingo_lines_awarded": []
+    },
+    "Yellow": {
+      "score": 0,
+      "completed_tasks": [],
+      "bingo_lines_awarded": []
+    }
+  }
+}

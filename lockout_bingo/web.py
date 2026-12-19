@@ -5,7 +5,7 @@ import hashlib, hmac, json, os
 from pathlib import Path
 from urllib.parse import parse_qsl
 from aiohttp import web
-from .config import JUDGE_TEAM_BY_TELEGRAM_ID, TEAM_NAMES
+from .config import BOARD_LAYOUT, JUDGE_TEAM_BY_TELEGRAM_ID, TEAM_NAMES
 from .game import LockoutBingoService
 
 def _telegram_user_id(init_data: str, bot_token: str) -> int | None:
@@ -27,16 +27,28 @@ def create_web_app(service: LockoutBingoService, bot_token: str) -> web.Applicat
         return user_id, team, user_id in JUDGE_TEAM_BY_TELEGRAM_ID
     async def board(request: web.Request) -> web.Response:
         identity = auth(request)
-        if not identity or identity[1] not in TEAM_NAMES: return web.json_response({"message":"Open the bot and choose a team first."}, status=401)
+        if not identity: return web.json_response({"message":"Open this page from Telegram.","team_required":False}, status=401)
+        if identity[1] not in TEAM_NAMES: return web.json_response({"message":"Choose your team to open the board.","team_required":True,"teams":TEAM_NAMES}, status=401)
         _, team, judge = identity; state = service.repository.load(); team_state = state.teams[team]
-        tasks = [{"number":t.number,"name":t.name,"instructions":t.instructions} for t in service.tasks.values()]
-        return web.json_response({"team":team,"judge":judge,"score":team_state.score,"completed_tasks":team_state.completed_tasks,"bingo_lines":team_state.bingo_lines_awarded,"completions":state.completions,"tasks":tasks})
+        tasks = [{"number":t.number,"name":t.name,"instructions":t.instructions,"location":t.location,"judge_details":t.judge_details if judge else "","timer_mode":t.timer_mode if judge else None,"timer_seconds":t.timer_seconds if judge else None,"timer_increment":t.timer_increment if judge else None} for t in service.tasks.values()]
+        return web.json_response({"team":team,"judge":judge,"score":team_state.score,"completed_tasks":team_state.completed_tasks,"bingo_lines":team_state.bingo_lines_awarded,"completions":state.completions,"tasks":tasks,"board_layout":BOARD_LAYOUT})
+    async def choose_team(request: web.Request) -> web.Response:
+        identity = auth(request)
+        if not identity: return web.json_response({"message":"Open this page from Telegram."}, status=401)
+        user_id, current_team, judge = identity
+        if judge: return web.json_response({"message":"Judge teams are configured by the bot administrator."}, status=403)
+        try: payload = await request.json()
+        except (json.JSONDecodeError, ValueError): return web.json_response({"message":"Invalid team selection."}, status=400)
+        team = payload.get("team") if isinstance(payload, dict) else None
+        if team not in TEAM_NAMES: return web.json_response({"message":"Choose one of the configured teams."}, status=400)
+        service.register_user(user_id, team)
+        return web.json_response({"team":team})
     async def complete(request: web.Request) -> web.Response:
         identity = auth(request)
         if not identity or not identity[2]: return web.json_response({"message":"Only judges can confirm task completions."}, status=403)
         result = service.submit_completion(identity[1], int(request.match_info["task_number"]), identity[0])
         return web.json_response({"message":result.message,"accepted":result.accepted}, status=200 if result.accepted else 409)
-    app = web.Application(); app.router.add_get("/api/board", board); app.router.add_post("/api/complete/{task_number}", complete)
+    app = web.Application(); app.router.add_get("/api/board", board); app.router.add_post("/api/team", choose_team); app.router.add_post("/api/complete/{task_number}", complete)
     app.router.add_get("/", lambda request: web.FileResponse(root / "index.html")); app.router.add_static("/static", root)
     return app
 
